@@ -1,0 +1,292 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "icao": "424B95",
+        "callsign": "MDAWN",
+        "altitude_ft": 34000,
+        "speed_kt": 224.5
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -1.01683,
+            51.41753
+          ],
+          [
+            -1.09718,
+            51.44693
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "icao": "424B95",
+        "callsign": "MDAWN",
+        "altitude_ft": 34000,
+        "speed_kt": 224.5,
+        "heading_deg": 300.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.09718,
+          51.44693
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "icao": "4CA9CF",
+        "callsign": "RYR1KC",
+        "altitude_ft": 30000,
+        "speed_kt": 346.8
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -0.90538,
+            51.07172
+          ],
+          [
+            -0.90222,
+            51.07983
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "icao": "4CA9CF",
+        "callsign": "RYR1KC",
+        "altitude_ft": 30000,
+        "speed_kt": 346.8,
+        "heading_deg": 14.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.90222,
+          51.07983
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "icao": "4CAFB3",
+        "callsign": null,
+        "altitude_ft": 28550,
+        "speed_kt": 380.1,
+        "heading_deg": 209.1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.97444,
+          51.26871
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "icao": "3465D8",
+        "callsign": null,
+        "altitude_ft": 26075,
+        "speed_kt": 376.7,
+        "heading_deg": 8.1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.68197,
+          51.37738
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "icao": "4A0664",
+        "callsign": "ROT392",
+        "altitude_ft": 8175,
+        "speed_kt": 291.1,
+        "heading_deg": 91.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.43151,
+          51.35696
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "icao": "4CA809",
+        "callsign": "RYR3HT",
+        "altitude_ft": 31250,
+        "speed_kt": 464.1
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -0.36072,
+            51.19373
+          ],
+          [
+            -0.34683,
+            51.15495
+          ],
+          [
+            -0.34466,
+            51.14886
+          ],
+          [
+            -0.36556,
+            57.16713
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "icao": "4CA809",
+        "callsign": "RYR3HT",
+        "altitude_ft": 31250,
+        "speed_kt": 464.1,
+        "heading_deg": 167.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.36556,
+          57.16713
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "icao": "490D0B",
+        "callsign": null,
+        "altitude_ft": 3325,
+        "speed_kt": 173.0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -0.07015,
+            51.64778
+          ],
+          [
+            -0.21943,
+            51.59839
+          ],
+          [
+            -0.24549,
+            51.59253
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "icao": "490D0B",
+        "callsign": null,
+        "altitude_ft": 3325,
+        "speed_kt": 173.0,
+        "heading_deg": 250.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.24549,
+          51.59253
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "icao": "3CEFBC",
+        "callsign": null,
+        "altitude_ft": 11000,
+        "speed_kt": 280.0,
+        "heading_deg": 269.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.45456,
+          51.4992
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "icao": "4CA2C9",
+        "callsign": "EIN168E",
+        "altitude_ft": 8000,
+        "speed_kt": 271.5,
+        "heading_deg": 116.9
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.47516,
+          51.70065
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "icao": "4CA92B",
+        "callsign": null,
+        "altitude_ft": 10525,
+        "speed_kt": 331.1,
+        "heading_deg": 24.6
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.0959,
+          51.76544
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "icao": "4D234E",
+        "callsign": null,
+        "altitude_ft": 15350,
+        "speed_kt": 294.9,
+        "heading_deg": 353.6
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.05989,
+          51.50256
+        ]
+      }
+    }
+  ]
+}

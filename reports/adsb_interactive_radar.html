@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>SRL ADS-B 1090 MHz Interactive Radar Map</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    body { margin: 0; background: #0b1320; color: #e2e8f0; font-family: system-ui, -apple-system, sans-serif; }
+    #topbar { padding: 10px 18px; background: #111c2e; border-bottom: 1px solid #1e293b; display: flex; justify-content: space-between; align-items: center; }
+    #topbar h1 { margin: 0; font-size: 16px; color: #38bdf8; }
+    #topbar span { font-size: 13px; color: #94a3b8; }
+    #map { height: calc(100vh - 46px); width: 100%; }
+    .plane-label { background: rgba(15, 23, 42, 0.85); border: 1px solid #38bdf8; color: #f8fafc; font-size: 11px; font-weight: 600; padding: 1px 5px; border-radius: 4px; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <div id="topbar">
+    <h1>SRL ADS-B 1090 MHz Forensic Radar — London / Heathrow Airspace</h1>
+    <span>Total CRC-24 Frames: 404 | Unique Aircraft: 31 | Click any aircraft for telemetry</span>
+  </div>
+  <div id="map"></div>
+  <script>
+    const map = L.map('map').setView([51.47, -0.55], 8);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; OpenStreetMap &copy; CARTO | Signal Research Lab (SRL)',
+      subdomains: 'abcd',
+      maxZoom: 19
+    }).addTo(map);
+
+    const aircraft = [
+  {
+    "icao": "424B95",
+    "callsign": "MDAWN",
+    "registry_country": "United Kingdom",
+    "operator": "Private / Executive (G-MDAW / MDAWN)",
+    "frames": 71,
+    "altitude_ft": 34000,
+    "vertical_rate_fpm": "32",
+    "flight_phase": "LEVEL_CRUISE",
+    "speed_kt": 224.5,
+    "heading_deg": 300.2,
+    "last_lat": 51.44693,
+    "last_lon": -1.09718,
+    "slant_range_km": "45.8",
+    "mean_snr_db": "19.62",
+    "transponder_cfo_khz": "16.99",
+    "track": [
+      {
+        "time_s": 59.5928,
+        "lat": 51.41753,
+        "lon": -1.01683,
+        "alt_ft": 34000
+      },
+      {
+        "time_s": 81.8596,
+        "lat": 51.44693,
+        "lon": -1.09718,
+        "alt_ft": 34000
+      }
+    ]
+  },
+  {
+    "icao": "4CA9CF",
+    "callsign": "RYR1KC",
+    "registry_country": "Ireland",
+    "operator": "Ryanair",
+    "frames": 36,
+    "altitude_ft": 30000,
+    "vertical_rate_fpm": "0",
+    "flight_phase": "LEVEL_CRUISE",
+    "speed_kt": 346.8,
+    "heading_deg": 14.4,
+    "last_lat": 51.07983,
+    "last_lon": -0.90222,
+    "slant_range_km": "54.2",
+    "mean_snr_db": "19.89",
+    "transponder_cfo_khz": "107.52",
+    "track": [
+      {
+        "time_s": 85.6046,
+        "lat": 51.07172,
+        "lon": -0.90538,
+        "alt_ft": 30000
+      },
+      {
+        "time_s": 87.561,
+        "lat": 51.07983,
+        "lon": -0.90222,
+        "alt_ft": 30000
+      }
+    ]
+  },
+  {
+    "icao": "4CAFB3",
+    "callsign": "",
+    "registry_country": "Ireland",
+    "operator": "Commercial / General Aviation",
+    "frames": 35,
+    "altitude_ft": 28550,
+    "vertical_rate_fpm": "896",
+    "flight_phase": "CLIMBING",
+    "speed_kt": 380.1,
+    "heading_deg": 209.1,
+    "last_lat": 51.26871,
+    "last_lon": -0.97444,
+    "slant_range_km": "43.4",
+    "mean_snr_db": "19.29",
+    "transponder_cfo_khz": "154.1",
+    "track": [
+      {
+        "time_s": 33.7707,
+        "lat": 51.26871,
+        "lon": -0.97444,
+        "alt_ft": 28050
+      }
+    ]
+  },
+  {
+    "icao": "4402F2",
+    "callsign": "",
+    "registry_country": "Austria",
+    "operator": "Commercial / General Aviation",
+    "frames": 27,
+    "altitude_ft": 37200,
+    "vertical_rate_fpm": "0",
+    "flight_phase": "LEVEL_CRUISE",
+    "speed_kt": 489.8,
+    "heading_deg": 146.0,
+    "last_lat": 51.66051,
+    "last_lon": -0.95566,
+    "slant_range_km": "42.2",
+    "mean_snr_db": "20.13",
+    "transponder_cfo_khz": "14.65",
+    "track": [
+      {
+        "time_s": 0.9141,
+        "lat": 51.66051,
+        "lon": -0.95566,
+        "alt_ft": 37200
+      }
+    ]
+  },
+  {
+    "icao": "3465D8",
+    "callsign": "",
+    "registry_country": "Spain",
+    "operator": "Commercial / General Aviation",
+    "frames": 26,
+    "altitude_ft": 26075,
+    "vertical_rate_fpm": "0",
+    "flight_phase": "LEVEL_CRUISE",
+    "speed_kt": 376.7,
+    "heading_deg": 8.1,
+    "last_lat": 51.37738,
+    "last_lon": -0.68197,
+    "slant_range_km": "20.5",
+    "mean_snr_db": "19.78",
+    "transponder_cfo_khz": "183.98",
+    "track": [
+      {
+        "time_s": 98.596,
+        "lat": 51.37738,
+        "lon": -0.68197,
+        "alt_ft": 26075
+      }
+    ]
+  },
+  {
+    "icao": "4A0664",
+    "callsign": "ROT392",
+    "registry_country": "Romania",
+    "operator": "TAROM",
+    "frames": 24,
+    "altitude_ft": 8175,
+    "vertical_rate_fpm": "-64",
+    "flight_phase": "LEVEL_CRUISE",
+    "speed_kt": 291.1,
+    "heading_deg": 91.4,
+    "last_lat": 51.35696,
+    "last_lon": -0.43151,
+    "slant_range_km": "12.9",
+    "mean_snr_db": "19.84",
+    "transponder_cfo_khz": "13.48",
+    "track": [
+      {
+        "time_s": 18.6679,
+        "lat": 51.35696,
+        "lon": -0.43151,
+        "alt_ft": 6600
+      }
+    ]
+  },
+  {
+    "icao": "4CA809",
+    "callsign": "RYR3HT",
+    "registry_country": "Ireland",
+    "operator": "Ryanair",
+    "frames": 22,
+    "altitude_ft": 31250,
+    "vertical_rate_fpm": "1984",
+    "flight_phase": "CLIMBING",
+    "speed_kt": 464.1,
+    "heading_deg": 167.4,
+    "last_lat": 57.16713,
+    "last_lon": -0.36556,
+    "slant_range_km": "633.6",
+    "mean_snr_db": "20.29",
+    "transponder_cfo_khz": "14.65",
+    "track": [
+      {
+        "time_s": 63.8178,
+        "lat": 51.19373,
+        "lon": -0.36072,
+        "alt_ft": 27925
+      },
+      {
+        "time_s": 71.6012,
+        "lat": 51.15495,
+        "lon": -0.34683,
+        "alt_ft": 28575
+      },
+      {
+        "time_s": 72.5835,
+        "lat": 51.14886,
+        "lon": -0.34466,
+        "alt_ft": 28700
+      },
+      {
+        "time_s": 87.4405,
+        "lat": 57.16713,
+        "lon": -0.36556,
+        "alt_ft": 30300
+      }
+    ]
+  },
+  {
+    "icao": "490D0B",
+    "callsign": "",
+    "registry_country": "Portugal",
+    "operator": "Commercial / General Aviation",
+    "frames": 21,
+    "altitude_ft": 3325,
+    "vertical_rate_fpm": "-1216",
+    "flight_phase": "DESCENDING",
+    "speed_kt": 173.0,
+    "heading_deg": 250.4,
+    "last_lat": 51.59253,
+    "last_lon": -0.24549,
+    "slant_range_km": "19.9",
+    "mean_snr_db": "20.31",
+    "transponder_cfo_khz": "15.82",
+    "track": [
+      {
+        "time_s": 12.9672,
+        "lat": 51.64778,
+        "lon": -0.07015,
+        "alt_ft": 5600
+      },
+      {
+        "time_s": 63.6231,
+        "lat": 51.59839,
+        "lon": -0.21943,
+        "alt_ft": 3825
+      },
+      {
+        "time_s": 72.3773,
+        "lat": 51.59253,
+        "lon": -0.24549,
+        "alt_ft": 3325
+      }
+    ]
+  },
+  {
+    "icao": "49328B",
+    "callsign": "",
+    "registry_country": "Portugal",
+    "operator": "Commercial / General Aviation",
+    "frames": 18,
+    "altitude_ft": 10925,
+    "vertical_rate_fpm": "-1760",
+    "flight_phase": "DESCENDING",
+    "speed_kt": 310.9,
+    "heading_deg": 23.1,
+    "last_lat": 51.5284,
+    "last_lon": -0.27718,
+    "slant_range_km": "14.3",
+    "mean_snr_db": "20.22",
+    "transponder_cfo_khz": "14.06",
+    "track": [
+      {
+        "time_s": 17.2024,
+        "lat": 51.5284,
+        "lon": -0.27718,
+        "alt_ft": 10925
+      }
+    ]
+  },
+  {
+    "icao": "3CEFBC",
+    "callsign": "",
+    "registry_country": "Germany",
+    "operator": "Commercial / General Aviation",
+    "frames": 17,
+    "altitude_ft": 11000,
+    "vertical_rate_fpm": "0",
+    "flight_phase": "LEVEL_CRUISE",
+    "speed_kt": 280.0,
+    "heading_deg": 269.4,
+    "last_lat": 51.4992,
+    "last_lon": -0.45456,
+    "slant_range_km": "4.7",
+    "mean_snr_db": "20.07",
+    "transponder_cfo_khz": "15.23",
+    "track": [
+      {
+        "time_s": 90.2823,
+        "lat": 51.4992,
+        "lon": -0.45456,
+        "alt_ft": 11000
+      }
+    ]
+  },
+  {
+    "icao": "4CA2C9",
+    "callsign": "EIN168E",
+    "registry_country": "Ireland",
+    "operator": "Aer Lingus",
+    "frames": 17,
+    "altitude_ft": 8000,
+    "vertical_rate_fpm": "-672",
+    "flight_phase": "DESCENDING",
+    "speed_kt": 271.5,
+    "heading_deg": 116.9,
+    "last_lat": 51.70065,
+    "last_lon": -0.47516,
+    "slant_range_km": "25.8",
+    "mean_snr_db": "19.67",
+    "transponder_cfo_khz": "14.06",
+    "track": [
+      {
+        "time_s": 75.1843,
+        "lat": 51.70065,
+        "lon": -0.47516,
+        "alt_ft": 8875
+      }
+    ]
+  },
+  {
+    "icao": "4CA92B",
+    "callsign": "",
+    "registry_country": "Ireland",
+    "operator": "Commercial / General Aviation",
+    "frames": 11,
+    "altitude_ft": 10525,
+    "vertical_rate_fpm": "-960",
+    "flight_phase": "DESCENDING",
+    "speed_kt": 331.1,
+    "heading_deg": 24.6,
+    "last_lat": 51.76544,
+    "last_lon": -0.0959,
+    "slant_range_km": "41.3",
+    "mean_snr_db": "20.16",
+    "transponder_cfo_khz": "14.65",
+    "track": [
+      {
+        "time_s": 21.3786,
+        "lat": 51.76544,
+        "lon": -0.0959,
+        "alt_ft": 10850
+      }
+    ]
+  },
+  {
+    "icao": "40650B",
+    "callsign": "",
+    "registry_country": "United Kingdom",
+    "operator": "Commercial / General Aviation",
+    "frames": 10,
+    "altitude_ft": null,
+    "vertical_rate_fpm": "-64",
+    "flight_phase": "LEVEL_CRUISE",
+    "speed_kt": 271.7,
+    "heading_deg": 239.5,
+    "last_lat": null,
+    "last_lon": null,
+    "slant_range_km": "",
+    "mean_snr_db": "18.42",
+    "transponder_cfo_khz": "21.09",
+    "track": []
+  },
+  {
+    "icao": "4D234E",
+    "callsign": "",
+    "registry_country": "Malta",
+    "operator": "Commercial / General Aviation",
+    "frames": 10,
+    "altitude_ft": 15350,
+    "vertical_rate_fpm": "-960",
+    "flight_phase": "DESCENDING",
+    "speed_kt": 294.9,
+    "heading_deg": 353.6,
+    "last_lat": 51.50256,
+    "last_lon": -0.05989,
+    "slant_range_km": "27.9",
+    "mean_snr_db": "20.22",
+    "transponder_cfo_khz": "14.65",
+    "track": [
+      {
+        "time_s": 72.8971,
+        "lat": 51.50256,
+        "lon": -0.05989,
+        "alt_ft": 15350
+      }
+    ]
+  },
+  {
+    "icao": "40624F",
+    "callsign": "",
+    "registry_country": "United Kingdom",
+    "operator": "Commercial / General Aviation",
+    "frames": 9,
+    "altitude_ft": 9000,
+    "vertical_rate_fpm": "-32",
+    "flight_phase": "LEVEL_CRUISE",
+    "speed_kt": 224.0,
+    "heading_deg": 270.0,
+    "last_lat": 51.6431,
+    "last_lon": 0.06813,
+    "slant_range_km": "41.0",
+    "mean_snr_db": "19.44",
+    "transponder_cfo_khz": "15.23",
+    "track": [
+      {
+        "time_s": 73.7062,
+        "lat": 51.6431,
+        "lon": 0.06813,
+        "alt_ft": 9000
+      }
+    ]
+  },
+  {
+    "icao": "4D0109",
+    "callsign": "",
+    "registry_country": "Luxembourg",
+    "operator": "Commercial / General Aviation",
+    "frames": 8,
+    "altitude_ft": 37025,
+    "vertical_rate_fpm": "",
+    "flight_phase": "HIGH_CRUISE",
+    "speed_kt": null,
+    "heading_deg": null,
+    "last_lat": 51.35944,
+    "last_lon": 0.1086,
+    "slant_range_km": "42.5",
+    "mean_snr_db": "19.99",
+    "transponder_cfo_khz": "43.07",
+    "track": [
+      {
+        "time_s": 1.8374,
+        "lat": 51.35944,
+        "lon": 0.1086,
+        "alt_ft": 37025
+      }
+    ]
+  },
+  {
+    "icao": "4CA92D",
+    "callsign": "",
+    "registry_country": "Ireland",
+    "operator": "Commercial / General Aviation",
+    "frames": 7,
+    "altitude_ft": 25800,
+    "vertical_rate_fpm": "2240",
+    "flight_phase": "CLIMBING",
+    "speed_kt": 366.0,
+    "heading_deg": 290.0,
+    "last_lat": 51.4498,
+    "last_lon": -1.45227,
+    "slant_range_km": "69.6",
+    "mean_snr_db": "19.23",
+    "transponder_cfo_khz": "26.37",
+    "track": [
+      {
+        "time_s": 48.7053,
+        "lat": 51.4498,
+        "lon": -1.45227,
+        "alt_ft": 25800
+      }
+    ]
+  },
+  {
+    "icao": "40756A",
+    "callsign": "",
+    "registry_country": "United Kingdom",
+    "operator": "Commercial / General Aviation",
+    "frames": 7,
+    "altitude_ft": null,
+    "vertical_rate_fpm": "2944",
+    "flight_phase": "CLIMBING",
+    "speed_kt": 248.5,
+    "heading_deg": 66.0,
+    "last_lat": null,
+    "last_lon": null,
+    "slant_range_km": "",
+    "mean_snr_db": "19.58",
+    "transponder_cfo_khz": "3.52",
+    "track": []
+  },
+  {
+    "icao": "4D2347",
+    "callsign": "",
+    "registry_country": "Malta",
+    "operator": "Commercial / General Aviation",
+    "frames": 7,
+    "altitude_ft": 39000,
+    "vertical_rate_fpm": "",
+    "flight_phase": "HIGH_CRUISE",
+    "speed_kt": null,
+    "heading_deg": null,
+    "last_lat": 51.36063,
+    "last_lon": 0.51554,
+    "slant_range_km": "69.4",
+    "mean_snr_db": "19.72",
+    "transponder_cfo_khz": "14.65",
+    "track": [
+      {
+        "time_s": 69.9756,
+        "lat": 51.36063,
+        "lon": 0.51554,
+        "alt_ft": 39000
+      }
+    ]
+  },
+  {
+    "icao": "46B8A2",
+    "callsign": "",
+    "registry_country": "Europe / ICAO Allocated",
+    "operator": "Commercial / General Aviation",
+    "frames": 3,
+    "altitude_ft": 11650,
+    "vertical_rate_fpm": "-2688",
+    "flight_phase": "DESCENDING",
+    "speed_kt": 362.2,
+    "heading_deg": 313.2,
+    "last_lat": 50.99593,
+    "last_lon": 0.60729,
+    "slant_range_km": "90.9",
+    "mean_snr_db": "20.11",
+    "transponder_cfo_khz": "1.17",
+    "track": [
+      {
+        "time_s": 51.1695,
+        "lat": 50.99593,
+        "lon": 0.60729,
+        "alt_ft": 11650
+      }
+    ]
+  },
+  {
+    "icao": "4CA4F0",
+    "callsign": "",
+    "registry_country": "Ireland",
+    "operator": "Commercial / General Aviation",
+    "frames": 3,
+    "altitude_ft": null,
+    "vertical_rate_fpm": "1984",
+    "flight_phase": "CLIMBING",
+    "speed_kt": 305.3,
+    "heading_deg": 279.6,
+    "last_lat": null,
+    "last_lon": null,
+    "slant_range_km": "",
+    "mean_snr_db": "18.54",
+    "transponder_cfo_khz": "198.05",
+    "track": []
+  },
+  {
+    "icao": "49130D",
+    "callsign": "",
+    "registry_country": "Portugal",
+    "operator": "Commercial / General Aviation",
+    "frames": 2,
+    "altitude_ft": null,
+    "vertical_rate_fpm": "",
+    "flight_phase": "UNKNOWN",
+    "speed_kt": null,
+    "heading_deg": null,
+    "last_lat": null,
+    "last_lon": null,
+    "slant_range_km": "",
+    "mean_snr_db": "17.52",
+    "transponder_cfo_khz": "7.91",
+    "track": []
+  },
+  {
+    "icao": "4401B7",
+    "callsign": "",
+    "registry_country": "Austria",
+    "operator": "Commercial / General Aviation",
+    "frames": 2,
+    "altitude_ft": null,
+    "vertical_rate_fpm": "",
+    "flight_phase": "UNKNOWN",
+    "speed_kt": null,
+    "heading_deg": null,
+    "last_lat": null,
+    "last_lon": null,
+    "slant_range_km": "",
+    "mean_snr_db": "17.75",
+    "transponder_cfo_khz": "-23.73",
+    "track": []
+  },
+  {
+    "icao": "4007FA",
+    "callsign": "",
+    "registry_country": "United Kingdom",
+    "operator": "Commercial / General Aviation",
+    "frames": 2,
+    "altitude_ft": null,
+    "vertical_rate_fpm": "",
+    "flight_phase": "UNKNOWN",
+    "speed_kt": null,
+    "heading_deg": null,
+    "last_lat": null,
+    "last_lon": null,
+    "slant_range_km": "",
+    "mean_snr_db": "17.49",
+    "transponder_cfo_khz": "168.46",
+    "track": []
+  },
+  {
+    "icao": "40706E",
+    "callsign": "",
+    "registry_country": "United Kingdom",
+    "operator": "Commercial / General Aviation",
+    "frames": 2,
+    "altitude_ft": null,
+    "vertical_rate_fpm": "",
+    "flight_phase": "UNKNOWN",
+    "speed_kt": null,
+    "heading_deg": null,
+    "last_lat": null,
+    "last_lon": null,
+    "slant_range_km": "",
+    "mean_snr_db": "20.1",
+    "transponder_cfo_khz": "13.77",
+    "track": []
+  },
+  {
+    "icao": "43E914",
+    "callsign": "",
+    "registry_country": "United Kingdom",
+    "operator": "Commercial / General Aviation",
+    "frames": 2,
+    "altitude_ft": null,
+    "vertical_rate_fpm": "",
+    "flight_phase": "UNKNOWN",
+    "speed_kt": null,
+    "heading_deg": null,
+    "last_lat": null,
+    "last_lon": null,
+    "slant_range_km": "",
+    "mean_snr_db": "16.71",
+    "transponder_cfo_khz": "25.49",
+    "track": []
+  },
+  {
+    "icao": "43C704",
+    "callsign": "",
+    "registry_country": "United Kingdom",
+    "operator": "Commercial / General Aviation",
+    "frames": 1,
+    "altitude_ft": null,
+    "vertical_rate_fpm": "",
+    "flight_phase": "UNKNOWN",
+    "speed_kt": null,
+    "heading_deg": null,
+    "last_lat": null,
+    "last_lon": null,
+    "slant_range_km": "",
+    "mean_snr_db": "19.84",
+    "transponder_cfo_khz": "20.51",
+    "track": []
+  },
+  {
+    "icao": "406279",
+    "callsign": "",
+    "registry_country": "United Kingdom",
+    "operator": "Commercial / General Aviation",
+    "frames": 1,
+    "altitude_ft": null,
+    "vertical_rate_fpm": "",
+    "flight_phase": "UNKNOWN",
+    "speed_kt": null,
+    "heading_deg": null,
+    "last_lat": null,
+    "last_lon": null,
+    "slant_range_km": "",
+    "mean_snr_db": "16.58",
+    "transponder_cfo_khz": "-1.76",
+    "track": []
+  },
+  {
+    "icao": "3E193A",
+    "callsign": "",
+    "registry_country": "Germany",
+    "operator": "Commercial / General Aviation",
+    "frames": 1,
+    "altitude_ft": null,
+    "vertical_rate_fpm": "",
+    "flight_phase": "UNKNOWN",
+    "speed_kt": null,
+    "heading_deg": null,
+    "last_lat": null,
+    "last_lon": null,
+    "slant_range_km": "",
+    "mean_snr_db": "19.1",
+    "transponder_cfo_khz": "-11.13",
+    "track": []
+  },
+  {
+    "icao": "407022",
+    "callsign": "",
+    "registry_country": "United Kingdom",
+    "operator": "Commercial / General Aviation",
+    "frames": 1,
+    "altitude_ft": null,
+    "vertical_rate_fpm": "",
+    "flight_phase": "UNKNOWN",
+    "speed_kt": null,
+    "heading_deg": null,
+    "last_lat": null,
+    "last_lon": null,
+    "slant_range_km": "",
+    "mean_snr_db": "19.76",
+    "transponder_cfo_khz": "199.8",
+    "track": []
+  },
+  {
+    "icao": "405637",
+    "callsign": "",
+    "registry_country": "United Kingdom",
+    "operator": "Commercial / General Aviation",
+    "frames": 1,
+    "altitude_ft": 13000,
+    "vertical_rate_fpm": "",
+    "flight_phase": "UNKNOWN",
+    "speed_kt": null,
+    "heading_deg": null,
+    "last_lat": 52.01337,
+    "last_lon": -0.59805,
+    "slant_range_km": "61.4",
+    "mean_snr_db": "21.21",
+    "transponder_cfo_khz": "15.23",
+    "track": [
+      {
+        "time_s": 98.176,
+        "lat": 52.01337,
+        "lon": -0.59805,
+        "alt_ft": 13000
+      }
+    ]
+  }
+];
+    const bounds = [];
+
+    aircraft.forEach(ac => {
+      if (ac.track && ac.track.length >= 2) {
+        const coords = ac.track.map(p => [p.lat, p.lon]);
+        L.polyline(coords, { color: '#38bdf8', weight: 2.5, opacity: 0.8 }).addTo(map);
+      }
+      if (ac.last_lat !== null && ac.last_lon !== null) {
+        bounds.push([ac.last_lat, ac.last_lon]);
+        const hdg = ac.heading_deg || 0;
+        const iconHtml = `<div style="transform: rotate(${hdg}deg); font-size: 20px; color: #facc15; text-shadow: 0 0 6px #000;">&#9992;</div>`;
+        const icon = L.divIcon({ html: iconHtml, className: '', iconSize: [22, 22], iconAnchor: [11, 11] });
+        const label = ac.callsign || ac.icao;
+        const popup = `
+          <div style="font-size:12.5px; line-height:1.5; color:#0f172a;">
+            <strong style="font-size:14px;">${label}</strong> (ICAO: <code>${ac.icao}</code>)<br/>
+            <b>Registry:</b> ${ac.registry_country} (${ac.operator})<br/>
+            <b>Altitude:</b> ${ac.altitude_ft ? ac.altitude_ft.toLocaleString() + ' ft' : 'N/A'} (${ac.flight_phase || 'N/A'})<br/>
+            <b>Vertical Rate:</b> ${ac.vertical_rate_fpm ? ac.vertical_rate_fpm + ' ft/min' : 'N/A'}<br/>
+            <b>Speed / Heading:</b> ${ac.speed_kt || 'N/A'} kt @ ${ac.heading_deg || 'N/A'}&deg;<br/>
+            <b>Slant Range:</b> ${ac.slant_range_km || 'N/A'} km<br/>
+            <b>RF SNR / CFO:</b> ${ac.mean_snr_db || 'N/A'} dB | ${ac.transponder_cfo_khz || 'N/A'} kHz<br/>
+            <b>CRC-24 Frames:</b> ${ac.frames}
+          </div>`;
+        L.marker([ac.last_lat, ac.last_lon], { icon })
+          .addTo(map)
+          .bindPopup(popup)
+          .bindTooltip(`${label} (${ac.altitude_ft ? ac.altitude_ft + 'ft' : ''})`, { permanent: true, direction: 'right', className: 'plane-label', offset: [10, 0] });
+      }
+    });
+    if (bounds.length > 0) map.fitBounds(bounds, { padding: [45, 45] });
+  </script>
+</body>
+</html>
