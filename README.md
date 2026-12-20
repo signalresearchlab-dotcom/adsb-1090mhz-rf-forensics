@@ -19,3 +19,11 @@ An end-to-end Software-Defined Radio (SDR) digital signal processing and protoco
 ## Repository Structure
 * `scripts/` — Modular Python decoders for chunked Mode-S extraction, Local CPR, RF fingerprinting, and report generation.
 * `reports/` — Enriched aircraft intelligence CSV, GIS GeoJSON flight tracks, standalone Leaflet interactive web radar (`adsb_interactive_radar.html`), and multi-page PDF case study (`SRL_ADSB_Forensic_Report.pdf`).
+
+---
+
+## Author & License
+
+- **Author:** Shahnawaz Khurram — Principal RF & DSP Engineer
+- **Organization:** [Signal Research Lab](https://github.io)
+- **License:** MIT License (`Copyright (c) 2026 Shahnawaz Khurram — Signal Research Lab`)
