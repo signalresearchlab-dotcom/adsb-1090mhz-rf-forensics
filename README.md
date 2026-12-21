@@ -30,4 +30,4 @@ An end-to-end Software-Defined Radio (SDR) digital signal processing and protoco
 
 ## Consulting, Custom R&D & Collaboration
 
-![Signal Research Lab — Consulting & Collaboration](https://github.com/signalresearchlab-dotcom)
+![Signal Research Lab — Consulting & Collaboration](https://raw.githubusercontent.com/signalresearchlab-dotcom/adsb-1090mhz-rf-forensics/main/SIGNAL_RESEARCH_LAB_SERVICES.png)
